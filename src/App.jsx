@@ -13,9 +13,17 @@ const Creditos = () => {
 const Hero = () => {
   return (
     <div className="Corpo-Hero">
-      <p></p>
       <div className="Hero">
       </div>
+    </div>
+  )
+}
+
+const Sobre = () => {
+  return (
+    <div className="Sobre">
+      <h1 className="Titulo"> Bem vindo à <br/> Forte Saber</h1>
+      <p className="Texto-Sobre"> Lorem ipsum</p>
     </div>
   )
 }
@@ -25,6 +33,7 @@ const Hero = () => {
     <div>
       <Creditos />
       <Hero />
+      <Sobre />
       <Creditos />
     </div>
   )
