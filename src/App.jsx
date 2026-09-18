@@ -10,20 +10,26 @@ const Creditos = () => {
   )
 }
 
-const Hero = () => {
+const Topo = () => {
   return (
-    <div className="Corpo-Hero">
-      <div className="Hero">
-      </div>
+    <div className="Header">
+      <p href="#sobre" className="Texto-Sobre"> Sobre nós </p>
     </div>
   )
 }
 
-const Sobre = () => {
+const HeroCircular = () => {
+  return (
+      <div className="HeroCircular">
+      </div>
+  )
+}
+
+const Sobre = (props) => {
   return (
     <div className="Sobre">
-      <h1 className="Titulo"> Bem vindo à <br/> Forte Saber</h1>
-      <p className="Texto-Sobre"> Lorem ipsum</p>
+      <h1 className="Titulo"> {props.titulo[0]} <br/> {props.titulo[1]}</h1>
+      <p className="Texto-Sobre"> {props.texto} </p>
     </div>
   )
 }
@@ -31,9 +37,11 @@ const Sobre = () => {
 
   return (
     <div>
-      <Creditos />
-      <Hero />
-      <Sobre />
+      <Topo />
+      <div className="Corpo-Hero">
+      <HeroCircular />
+      </div>  
+      <Sobre titulo={["Bem vindo à", "Forte Saber"]} texto="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." />
       <Creditos />
     </div>
   )
