@@ -13,6 +13,7 @@ const Creditos = () => {
 const Hero = () => {
   return (
     <div className="Corpo-Hero">
+      <p></p>
       <div className="Hero">
       </div>
     </div>
