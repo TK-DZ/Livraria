@@ -1,4 +1,6 @@
 import './App.css'
+import ContainerLivro from './components/containerLivro'
+import imgLivro1 from './assets/Placeholder.jpg'
 
 function App() {
 
@@ -40,6 +42,8 @@ const Sobre = (props) => {
       <Topo />
       <div className="Corpo-Hero">
       <HeroCircular />
+      <ContainerLivro text="Texto" subText="Sub Texto" img={imgLivro1} alt="sla oq é isso" />
+
       </div>  
       <Sobre titulo={["Bem vindo à", "Forte Saber"]} texto="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." />
       <Creditos />
