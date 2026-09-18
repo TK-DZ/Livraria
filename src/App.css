@@ -77,5 +77,18 @@ body{
   margin-bottom: 2vh;
 }
 
+.MainContLivro{
+  display: flex;
+  width: 85%;
+  height: 20vh;
+
+}
+
+.rightContText{
+  height: 60%;
+  width: 70%;
+  color: blueviolet;
+}
+
 /* Bloco de conteúdo principal */
 
