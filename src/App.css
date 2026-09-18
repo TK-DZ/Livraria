@@ -62,7 +62,9 @@ body{
   background-color: #c59b26;
   min-height: 10vh;
   display: flex;
+  align-items: center;
   justify-content: center;
+  flex-direction: column;
   /*Background image: Vaiaqui*/
 }
 
@@ -89,6 +91,15 @@ body{
   height: 60%;
   width: 70%;
   color: blueviolet;
+}
+
+.livroImg{
+  height: 80%;
+  width: auto;
+}
+.innerContLivro{
+  height: 90%;
+  width: 90%;
 }
 
 /* Bloco de conteúdo principal */
