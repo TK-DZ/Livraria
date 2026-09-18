@@ -5,6 +5,31 @@ body{
   box-sizing: border-box;
 }
 
+/* Componentes gerais*/
+
+.Sobre{
+  background-color: #031d44;
+  min-height: 10vh;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.Titulo{
+  color: #F0F8FF;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.Texto-Sobre{
+  color: #F0F8FF;
+  font-size: 1.2rem;
+  text-align: center;
+  padding: 0 20px;
+}
+
+/* Corpo inteiro da footer*/
+
 .Footer {
   background-color: #031d44;
   min-height: 5vh;
@@ -18,6 +43,8 @@ body{
   text-align: center;
 }
 
+/* Corpo inteiro da Header */
+
 .Header{
   background-color: #031d44;
   min-height: 5vh;
@@ -30,17 +57,25 @@ body{
   padding: 2vw;
 }
 
+/* Corpo inteiro do Hero */
 .Corpo-Hero{
   background-color: #c59b26;
-  min-height: 40vh;
+  min-height: 10vh;
   display: flex;
   justify-content: center;
 }
 
 .Hero{
   background-color: #916e0f;
-  height: 10vh;
-  width: 10vw;
-  display: flex;
-  justify-content: center;
+  height: 200px;
+  width: 200px;
+  border-radius: 50%; 
+  background-image: url('https://cdn-icons-png.flaticon.com/512/29/29302.png');
+  background-size: cover;
+  overflow: hidden; 
+  margin-top: 2vh;
+  margin-bottom: 2vh;
 }
+
+/* Bloco de conteúdo principal */
+
