@@ -1,4 +1,4 @@
-body{
+body {
   background-color: #ffeaae;
   margin: 0;
   padding: 0;
@@ -7,21 +7,22 @@ body{
 
 /* Componentes gerais*/
 
-.Sobre{
+.Sobre {
   background-color: #031d44;
   min-height: 10vh;
   display: flex;
   justify-content: center;
   flex-direction: column;
+ filter: drop-shadow(0px 2px 6px #221e1e);;
 }
 
-.Titulo{
+.Titulo {
   color: #F0F8FF;
   font-size: 2rem;
   text-align: center;
 }
 
-.Texto-Sobre{
+.Texto-Sobre {
   color: #F0F8FF;
   font-size: 1.2rem;
   text-align: center;
@@ -37,7 +38,7 @@ body{
   justify-content: center;
 }
 
-.Desenvolvedores{
+.Desenvolvedores {
   color: white;
   font-size: 1.2rem;
   text-align: center;
@@ -45,21 +46,22 @@ body{
 
 /* Corpo inteiro da Header */
 
-.Header{
+.Header {
   background-color: #031d44;
   min-height: 5vh;
   display: flex;
   justify-content: flex-end;
 }
-.Texto-Header{
+
+.Texto-Header {
   color: white;
   font-size: 1.5rem;
   padding: 2vw;
 }
 
 /* Corpo inteiro do Hero */
-.Corpo-Hero{
-  background-color: #c59b26;
+.Corpo-Hero {
+  background-color: #FFEAAE;
   min-height: 10vh;
   display: flex;
   align-items: center;
@@ -68,39 +70,69 @@ body{
   /*Background image: Vaiaqui*/
 }
 
-.HeroCircular{
+.HeroCircular {
   background-color: #916e0f;
   height: 200px;
   width: 200px;
-  border-radius: 50%; 
+  border-radius: 50%;
   background-image: url('https://cdn-icons-png.flaticon.com/512/29/29302.png');
   background-size: cover;
-  overflow: hidden; 
+  overflow: hidden;
   margin-top: 2vh;
   margin-bottom: 2vh;
 }
 
-.MainContLivro{
+.MainContLivro {
   display: flex;
-  width: 85%;
-  height: 20vh;
-
-}
-
-.rightContText{
-  height: 60%;
-  width: 70%;
-  color: blueviolet;
-}
-
-.livroImg{
-  height: 80%;
-  width: auto;
-}
-.innerContLivro{
-  height: 90%;
   width: 90%;
+  height: 35vh;
+  justify-content: center;
+  align-items: center;
+  align-self: end;
+}
+
+.leftContText {
+  height: 60%;
+  width: 75%;
+  color: blueviolet;
+  background-color: #031D44;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  h1 {
+    margin: 0;
+  }
+}
+
+.livroImg {
+  height: 90%;
+  width: auto;
+
+}
+
+.containerLivro {
+  height: 85%;
+  width: 40vh;
+  min-width: fit-content;
+  display: flex;
+  align-items: center;
+  background-color: #6C0E23;
+  justify-content: center;
+  border-radius: 10px;
+
+}
+
+.innerContLivro {
+  height: 93%;
+  width: 95%;
+  display: flex;
+  min-width: fit-content;
+  justify-content: center;
+  align-items: center;
+  background-color: #871539;
+  border-radius: 10px;
 }
 
 /* Bloco de conteúdo principal */
-
