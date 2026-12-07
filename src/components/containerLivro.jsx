@@ -1,12 +1,16 @@
 //import './App.css'
 
 function ContainerLivro({ text, subText, img, alt, side }) {
+    const urlImagem = img.startsWith('http')
+        ? img
+        : `https://tk-dz.github.io/LivrariaAPI/imagens/${img}`;
+
     if (!side) {
         return (
             <div className="MainContLivro">
                 <div className='containerLivro'>
                     <div className='innerContLivro'>
-                        <img className='livroImg' src={img} alt={alt} />
+                        <img className='livroImg' src={urlImagem} alt={alt} />
                     </div>
                 </div>
                 <div className="leftContText">
@@ -33,7 +37,7 @@ function ContainerLivro({ text, subText, img, alt, side }) {
                 </div>
                 <div className='containerLivro'>
                     <div className='innerContLivro'>
-                        <img className='livroImg' src={img} alt={alt} />
+                        <img className='livroImg' src={urlImagem} alt={alt} />
                     </div>
                 </div>
             </div>
