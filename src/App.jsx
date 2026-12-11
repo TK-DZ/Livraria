@@ -13,7 +13,7 @@ function App() {
   const [livro, setLivros] = useState([]);
   const [livrosPrincipais, setLivrosPrincipais] = useState([]);
   const [busca, setBusca] = useState('');
-  const [livroSelecionado, setLivroSelecionado] = useState([]); 
+  const [livroSelecionado, setLivroSelecionado] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
   useEffect(() => {
@@ -38,14 +38,14 @@ function App() {
     buscarLivros();
   }, [])
 
-  const livrosFiltrados = livro.filter((livroAtual) =>{
+  const livrosFiltrados = livro.filter((livroAtual) => {
     const termo = busca.toLowerCase().trim()
-    return(livroAtual.titulo.toLowerCase().includes(termo))
+    return (livroAtual.titulo.toLowerCase().includes(termo))
   })
-  let livrosExibir = busca.length? livrosFiltrados : livro
+  let livrosExibir = busca.length ? livrosFiltrados : livro
   return (
     <div>
-      <Topo busca={busca} setBusca={setBusca}/>
+      <Topo busca={busca} setBusca={setBusca} />
       <div className="Corpo-Hero">
         <HeroCircular />
       </div>
@@ -53,8 +53,14 @@ function App() {
         titulo={["Bem vindo à", "Forte Saber"]}
         texto="Aqui na forte saber, nossos livros apresentam as histórias de mundos há muito esquecidos, e onde nosso mérito não vem através de quão grande nosso catalogo é, mas sim de quão bem conseguimos preservar as histórias e tradições."
       />
+      {carregando && <p>Carregando livros...</p>}
 
-     
+      {erro && <p className="mensagem-erro">{erro}</p>}
+
+      {!carregando && !erro && livrosFiltrados.length === 0 && (
+        <p>Nenhuma livro encontrado.</p>
+      )}
+
       {livrosExibir.map((livroAtual, index) => (
         <div className="Corpo-Hero" key={index}>
           <ContainerLivro
@@ -84,27 +90,6 @@ function App() {
         </div>
 
       ))}
-
-      {/* {livrosPrincipais.map((livro, index) => (
-        <div className="Corpo-Hero" key={index}>
-          {index % 2 === 0 ? (
-            <ContainerLivro
-              text={livro.titulo}
-              subText={livro.subTexto}
-              img={livro.img}
-              alt={livro.alt}
-            />
-          ) : (
-            <ContainerLivroReverso
-              text={livro.titulo}
-              subText={livro.subTexto}
-              img={livro.img}
-              alt={livro.alt}
-            />
-          )}
-        </div>
-      ))} */}
-
       <Creditos />
     </div>
   )
