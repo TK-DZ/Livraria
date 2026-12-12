@@ -58,7 +58,7 @@ function App() {
       {erro && <p className="mensagem-erro">{erro}</p>}
 
       {!carregando && !erro && livrosFiltrados.length === 0 && (
-        <p>Nenhuma livro encontrado.</p>
+        <p>Nenhum livro encontrado.</p>
       )}
 
       {livrosExibir.map((livroAtual, index) => (

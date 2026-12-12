@@ -1,231 +1,294 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cormorant+Garamond:wght@600;700&display=swap');
 
-/* Estilo base do body */
+:root {
+  --Azul: #031d44;          
+  --Azul-Claro: #0d2d5e;
+  --Background: #f4e4b8;      
+  --Vermelho: #6c0e23;       
+  --Vermelho-claro: #871539;     
+  --Dourado: #c19a3b;           
+  --Dourado-escuro: #916e0f;
+  --texto-claro: #f0f8ff;
+  --texto-suave: #cfd8e3;
+
+  --Fonte-titulo: "Cormorant Garamond", Georgia, serif;
+  --Fonte-corpo: "Alegreya Sans", "Segoe UI", Roboto, Arial, sans-serif;
+
+  --sombra: 0 10px 28px rgba(3, 29, 68, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: #ffeaae;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--Azul);
+  font-family: var(--Fonte-corpo);
+  font-size: 1.1rem;
+  background-color: var(--Background);
 }
 
-/* Fonte usada nos títulos */
-h1, .Titulo {
-  font-family: "Playfair Display", Georgia, serif;
+h1,
+.Titulo {
+  font-family: var(--Fonte-titulo);
 }
 
-/* Componentes gerais*/
+#root > div > p {
+  text-align: center;
+  font-size: 1.15rem;
+  margin: 3vh auto;
+}
 
-/* Seção "Sobre" da página, como um cartão que se ajusta ao tamanho do texto */
-.Sobre {
-  background-color: #031d44;
-  width: fit-content;
-  max-width: 700px;
-  margin: 5vh auto;
+.Header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  min-height: 5vh;
+  padding: 0.6rem 2vw;
+  background-color: var(--Azul);
+  border-bottom: 3px solid var(--Dourado);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.LogoArea {
+  position: relative;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--Dourado-escuro);
+  background-image: url(./assets/LogoForteSaber.png);
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 0 0 2px var(--Dourado);
+  cursor: pointer;
+  transform-origin: left top;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.LogoArea:hover {
+  transform: scale(1.5);
+  box-shadow: 0 0 0 2px var(--Dourado), 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+.HeaderLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.8rem;
+}
+
+.Header input[type="search"] {
+  width: min(34vw, 320px);
+  padding: 0.55rem 1rem;
+  color: var(--texto-claro);
+  font-family: var(--Fonte-corpo);
+  font-size: 1rem;
+  background: rgba(240, 248, 255, 0.08);
+  border: 1px solid rgba(193, 154, 59, 0.55);
+  border-radius: 999px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.Header input[type="search"]:focus {
+  background: rgba(240, 248, 255, 0.14);
+  border-color: var(--Dourado);
+}
+
+.Texto-Sobre {
+  margin: 0;
+  color: var(--texto-claro);
+  font-size: 1.2rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.Header .Texto-Sobre {
+  font-size: 1.1rem;
+  cursor: pointer;
+  text-decoration: underline transparent;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.Header .Texto-Sobre:hover {
+  color: var(--Dourado);
+  text-decoration-color: var(--Dourado);
+}
+
+.Corpo-Hero {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 2.5vh 0;
+}
+
+.HeroCircular {
+  width: clamp(160px, 22vw, 220px);
+  aspect-ratio: 1;
+  margin: 3vh 0 1vh;
+  border-radius: 50%;
+  background-color: var(--Dourado-escuro);
+  background-image: url(./assets/LogoForteSaber.png);
+  background-size: cover;
+  background-position: center;
+  box-shadow:
+    0 0 0 6px var(--Background),
+    0 0 0 9px var(--Dourado),
+    0 14px 30px rgba(3, 29, 68, 0.35);
+}
+
+.Sobre {
+  display: flex;
+  flex-direction: column;
+  width: min(92%, 46rem);
+  margin: 5vh auto;
   padding: 3.5vh 4vw;
-  border-radius: 14px;
-  box-shadow: 6px 6px 16px rgba(0, 0, 0, 0.3);
+  background-color: var(--Azul);
+  border-radius: 8px;
+  box-shadow: var(--sombra);
+  outline: 1px solid rgba(193, 154, 59, 0.55);
+  outline-offset: -10px;
 }
 
-/* Título dentro da seção "Sobre" */
 .Titulo {
-  color: #F0F8FF;
-  font-size: 2rem;
+  margin: 0 0 0.9rem;
+  color: var(--texto-claro);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.2px;
   text-align: center;
-  letter-spacing: 0.3px;
-  margin: 0 0 0.8rem 0;
 }
 
-/* Texto explicativo, usado tanto no "Sobre" quanto na Header */
-.Texto-Sobre {
-  color: #F0F8FF;
-  font-size: 1.2rem;
-  text-align: center;
-  padding: 0 20px;
-  line-height: 1.6;
+.Sobre .Texto-Sobre {
+  padding: 0 1rem;
+  font-size: 1.15rem;
+  line-height: 1.75;
 }
 
-/* Corpo inteiro da footer*/
 
-/* Rodapé da página */
-.Footer {
-  background-color: #031d44;
-  min-height: 5vh;
+.MainContLivro {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  width: 100%;
+  min-height: 35vh;
+  padding: 0 1vw 0 max(4vw, calc((100% - 1000px) / 2));
+}
+
+.MainContLivroReverso {
+  padding: 0 max(4vw, calc((100% - 1000px) / 2)) 0 1vw;
+}
+
+.leftContText {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 1.8rem clamp(2rem, 6vw, 8rem) 1.8rem 3.8rem;
+  margin-left: -2rem;
+  color: var(--texto-claro);
+  background-color: var(--Azul);
+  border-radius: 4px;
+  box-shadow: var(--sombra);
+  text-align: left;
+  outline: 1px solid rgba(193, 154, 59, 0.45);
+  outline-offset: -8px;
+}
+
+.MainContLivroReverso .leftContText {
+  margin-left: 0;
+  margin-right: -2rem;
+  padding: 1.8rem 3.8rem 1.8rem clamp(2rem, 6vw, 8rem);
+}
+
+.TopTextLivro h1 {
+  margin: 0;
+  color: var(--texto-claro);
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  line-height: 1.15;
+}
+
+.lowerTextLivro h3 {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.containerLivro {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5vh 0;
+  padding: 0.5rem;
+  background-color: var(--Vermelho);
+  border-radius: 6px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Texto de créditos dentro do rodapé */
+.containerLivro:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.4);
+}
+
+.innerContLivro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem;
+  background-color: var(--Vermelho-claro);
+  border: 1px solid var(--Dourado);
+  border-radius: 4px;
+}
+
+.livroImg {
+  display: block;
+  height: clamp(220px, 34vh, 340px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+.Footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 5vh;
+  margin-top: 4vh;
+  padding: 2vh 1rem;
+  background-color: var(--Azul);
+  border-top: 3px solid var(--Dourado);
+}
+
 .Desenvolvedores {
-  color: white;
+  margin: 0;
+  color: var(--texto-claro);
   font-size: 1rem;
   text-align: center;
   opacity: 0.85;
 }
-
-/* Corpo inteiro da Header */
-
-/* Cabeçalho da página, com logo à esquerda e links à direita */
-.Header {
-  background-color: #031d44;
-  min-height: 5vh;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 2vw;
-  filter: drop-shadow(0px 2px 6px #221e1e);
-}
-
-/* Área circular reservada para a logo, no canto esquerdo da Header */
-.LogoArea {
-  height: 45px;
-  width: 90px;
-  background-color: #916e0f;
-}
-
-/* Agrupa os links "Livros" e "Sobre nós" do lado direito da Header */
-.HeaderLinks {
-  display: flex;
-  align-items: center;
-  gap: 1.5vw;
-}
-
-/* Ajusta o texto "Sobre nós" e "Livros" dentro do Header,
-   já que reaproveitam a classe .Texto-Sobre */
-.Header .Texto-Sobre {
-  font-size: 1.1rem;
-  text-align: right;
-  padding: 1.5vh 0;
-  margin: 0;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
-}
-
-/* Efeito ao passar o mouse sobre os links da Header */
-.Header .Texto-Sobre:hover {
-  opacity: 0.7;
-}
-
-/* Corpo inteiro do Hero */
-
-/* Bloco que centraliza o conteúdo do Hero e de cada livro */
-.Corpo-Hero {
-  background-color: #FFEAAE;
-  min-height: 10vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  padding-bottom: 4vh;
-}
-
-/* Círculo do Hero, no topo da página */
-.HeroCircular {
-  background-color: #916e0f;
-  height: 200px;
-  width: 200px;
-  border-radius: 50%;
-  background-image: url(./assets/LogoForteSaber.png);
-  background-size: cover;
-  overflow: hidden;
-  margin-top: 2vh;
-  margin-bottom: 2vh;
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
-}
-
-/* Container principal de cada livro (imagem + texto) */
-.MainContLivro {
-  display: flex;
-  width: 90%;
-  height: 35vh;
-  justify-content: center;
-  align-items: center;
-  align-self: end;
-  border-radius: 10px;
-  
-}
-
-/* Bloco de texto (título e descrição) ao lado da imagem do livro */
-.leftContText {
-  height: 60%;
-  width: 75%;
-  color: #F0F8FF;
-  background-color: #031D44;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 0.8rem;
-  padding: 1rem;
-  text-align: center;
-  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.4);
-  h1 {
-    margin: 0;
-  }
-}
-
-/* Título (nome do livro) dentro do bloco de texto */
-.TopTextLivro h1 {
-  font-size: 1.8rem;
-  color: #F0F8FF;
-}
-
-/* Subtítulo (descrição do livro) dentro do bloco de texto */
-.lowerTextLivro h3 {
-  font-size: 1.1rem;
-  font-weight: 400;
-  color: #cfd8e3;
-  margin: 0;
-}
-
-/* Imagem da capa do livro */
-.livroImg {
-  height: 90%;
-  width: auto;
-  object-fit: contain;
-  border-radius: 6px;
-}
-
-/* Moldura externa (vermelho escuro) ao redor da imagem do livro */
-.containerLivro {
-  height: 85%;
-  width: 40vh;
-  min-width: fit-content;
-  display: flex;
-  align-items: center;
-  background-color: #6C0E23;
-  justify-content: center;
-  border-radius: 10px;
-  padding: 0.5rem;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  cursor: pointer;
-}
-
-/* Efeito ao passar o mouse sobre a moldura do livro */
-.containerLivro:hover {
-  transform: translateY(-8px) scale(1.20);
-  box-shadow: 0px 8px 18px rgba(0, 0, 0, 0.35);
-}
-
-/* Moldura interna (vinho) que envolve diretamente a imagem do livro */
-.innerContLivro {
-  height: 93%;
-  width: 95%;
-  display: flex;
-  min-width: fit-content;
-  justify-content: center;
-  align-items: center;
-  background-color: #871539;
-  border-radius: 10px;
-}
-
-/* Variante espelhada: card alinhado à esquerda, com a imagem do lado direito */
-.MainContLivroReverso {
-  align-self: start;
-}
-
-/* Bloco de conteúdo principal */
